@@ -572,34 +572,107 @@ async function showRecipe(id) {
 </p>
 
                     <!-- INGREDIENTS -->
-                    <section class="recipe-detail-section">
+<section class="recipe-detail-section">
 
-                        <h3>Original ingredients</h3>
+    <h3>Ingredients</h3>
 
-                        ${ingredients.length ? `
-                            <ul class="recipe-ingredient-list">
-                                ${ingredients.map(item => `
-                                    <li>
-                                        <label>
-                                            <input type="checkbox">
-                                            <span>
-                                                ${escapeHTML(item.display)}
-                                            </span>
-                                        </label>
-                                    </li>
-                                `).join("")}
-                            </ul>
+    ${ingredients.length ? `
 
-                            <button id="add-recipe-ingredients"
-                                    class="button button-outline"
-                                    type="button">
-                                + Add original ingredients to grocery list
-                            </button>
-                        ` : `
-                            <p>Ingredients are not available.</p>
-                        `}
+        <p class="ingredient-selection-description">
+            Select the ingredients you need to purchase.
+            Uncheck anything you already have at home.
+        </p>
 
-                    </section>
+        <!-- Selection controls -->
+
+        <div class="ingredient-selection-toolbar">
+
+            <label class="ingredient-select-all">
+
+                <input type="checkbox"
+                       id="select-all-ingredients"
+                       checked>
+
+                <span>Select all ingredients</span>
+
+            </label>
+
+            <button id="clear-ingredient-selection"
+                    class="ingredient-clear-button"
+                    type="button">
+                Clear selection
+            </button>
+
+        </div>
+
+        <!-- Individual ingredient checkboxes -->
+
+        <ul class="recipe-ingredient-list
+                   selectable-ingredient-list">
+
+            ${ingredients.map((item, index) => `
+
+                <li class="selectable-ingredient">
+
+                    <label>
+
+                        <input type="checkbox"
+                               class="ingredient-checkbox"
+                               data-index="${index}"
+                               checked>
+
+                        <span>
+                            ${escapeHTML(item.display)}
+                        </span>
+
+                    </label>
+
+                </li>
+
+            `).join("")}
+
+        </ul>
+
+        <!-- Selection counter -->
+
+        <div class="ingredient-selection-footer">
+
+            <p id="ingredient-selection-count"
+               class="ingredient-selection-count"
+               aria-live="polite">
+
+                ${ingredients.length} of
+                ${ingredients.length} ingredients selected
+
+            </p>
+
+            <!-- Add selected ingredients button -->
+
+            <button id="add-recipe-ingredients"
+                    class="button ingredient-add-button"
+                    type="button">
+
+                + Add ${ingredients.length}
+                selected ingredients to grocery list
+
+            </button>
+
+            <!-- Confirmation message -->
+
+            <p id="ingredient-selection-message"
+               class="ingredient-selection-message"
+               role="status">
+            </p>
+
+        </div>
+
+    ` : `
+
+        <p>Ingredients are not available.</p>
+
+    `}
+
+</section>
 
                     <!-- EQUIPMENT -->
                     <section class="recipe-detail-section">
@@ -648,36 +721,285 @@ async function showRecipe(id) {
             id
         );
 
-        // Preserve your existing grocery-list functionality.
+        // ==========================================
+        // SELECTIVE INGREDIENT GROCERY LIST
+        // ==========================================
+
+        // Retrieve individual ingredient checkboxes.
+        const ingredientCheckboxes = Array.from(
+            content.querySelectorAll(".ingredient-checkbox")
+        );
+
+        // Retrieve the selection controls.
+        const selectAllIngredients = content.querySelector(
+            "#select-all-ingredients"
+        );
+
+        const clearSelectionButton = content.querySelector(
+            "#clear-ingredient-selection"
+        );
+
+        const selectionCount = content.querySelector(
+            "#ingredient-selection-count"
+        );
+
+        const selectionMessage = content.querySelector(
+            "#ingredient-selection-message"
+        );
+
         const addButton = content.querySelector(
             "#add-recipe-ingredients"
         );
 
-        addButton?.addEventListener("click", () => {
-            for (const item of ingredients) {
-                const name = item.name.trim();
 
-                if (!name) continue;
+        // ==========================================
+        // RETRIEVE SELECTED INGREDIENTS
+        // ==========================================
 
-                const alreadyAdded = grocery.some(
-                    g => g.name.toLowerCase() === name.toLowerCase()
+        function getSelectedIngredients() {
+
+            return ingredientCheckboxes
+
+                // Only include checked ingredients.
+                .filter(checkbox => checkbox.checked)
+
+                // Match each checkbox to its ingredient.
+                .map(checkbox =>
+                    ingredients[Number(checkbox.dataset.index)]
+                )
+
+                // Remove invalid ingredients.
+                .filter(item =>
+                    item &&
+                    typeof item.name === "string" &&
+                    item.name.trim()
+                );
+        }
+
+
+        // ==========================================
+        // UPDATE SELECTION INTERFACE
+        // ==========================================
+
+        function updateIngredientSelection() {
+
+            // Prevent errors for recipes without ingredients.
+            if (!addButton || !selectionCount ||
+                !selectAllIngredients) {
+
+                return;
+            }
+
+            const selectedIngredients =
+                getSelectedIngredients();
+
+            const selectedCount =
+                selectedIngredients.length;
+
+            const totalCount =
+                ingredientCheckboxes.length;
+
+            const checkedCount =
+                ingredientCheckboxes.filter(
+                    checkbox => checkbox.checked
+                ).length;
+
+            // Update the selection counter.
+            selectionCount.textContent =
+                `${selectedCount} of ${totalCount} ingredients selected`;
+
+            // Update the button text.
+            addButton.textContent =
+                selectedCount === 0
+
+                    ? "Select ingredients to add"
+
+                    : `+ Add ${selectedCount} selected ${selectedCount === 1
+                        ? "ingredient"
+                        : "ingredients"
+                    } to grocery list`;
+
+            // Disable the button if nothing is selected.
+            addButton.disabled =
+                selectedCount === 0;
+
+            // Update the Select All checkbox.
+            selectAllIngredients.checked =
+                totalCount > 0 &&
+                checkedCount === totalCount;
+
+            // Show a partially selected checkbox.
+            selectAllIngredients.indeterminate =
+                checkedCount > 0 &&
+                checkedCount < totalCount;
+
+            // Highlight selected ingredient rows.
+            ingredientCheckboxes.forEach(checkbox => {
+
+                const row = checkbox.closest(
+                    ".selectable-ingredient"
                 );
 
-                if (!alreadyAdded) {
-                    grocery.push({
-                        id: crypto.randomUUID(),
-                        name,
-                        done: false
-                    });
+                row?.classList.toggle(
+                    "is-selected",
+                    checkbox.checked
+                );
+            });
+        }
+
+
+        // ==========================================
+        // INDIVIDUAL INGREDIENT SELECTION
+        // ==========================================
+
+        ingredientCheckboxes.forEach(checkbox => {
+
+            checkbox.addEventListener("change", () => {
+
+                if (selectionMessage) {
+
+                    selectionMessage.textContent = "";
                 }
+
+                updateIngredientSelection();
+            });
+        });
+
+
+        // ==========================================
+        // SELECT ALL INGREDIENTS
+        // ==========================================
+
+        selectAllIngredients?.addEventListener("change", () => {
+
+            ingredientCheckboxes.forEach(checkbox => {
+
+                checkbox.checked =
+                    selectAllIngredients.checked;
+            });
+
+            if (selectionMessage) {
+
+                selectionMessage.textContent = "";
+            }
+
+            updateIngredientSelection();
+        });
+
+
+        // ==========================================
+        // CLEAR INGREDIENT SELECTION
+        // ==========================================
+
+        clearSelectionButton?.addEventListener("click", () => {
+
+            ingredientCheckboxes.forEach(checkbox => {
+
+                checkbox.checked = false;
+            });
+
+            if (selectionMessage) {
+
+                selectionMessage.textContent = "";
+            }
+
+            updateIngredientSelection();
+        });
+
+        // ADD SELECTED INGREDIENTS TO GROCERY LIST
+  
+        addButton?.addEventListener("click", () => {
+
+            const selectedIngredients =
+                getSelectedIngredients();
+
+            if (!selectedIngredients.length) {
+
+                return;
+            }
+
+            let addedCount = 0;
+
+            let duplicateCount = 0;
+
+            for (const item of selectedIngredients) {
+
+                const name = item.name.trim();
+
+                const alreadyAdded = grocery.some(g =>
+
+                    g.name.trim().toLowerCase() ===
+                    name.toLowerCase()
+
+                );
+
+                if (alreadyAdded) {
+
+                    duplicateCount++;
+
+                    continue;
+                }
+
+                grocery.push({
+
+                    id: crypto.randomUUID(),
+
+                    name,
+
+                    display: item.display || name,
+
+                    done: false
+
+                });
+
+                addedCount++;
             }
 
             save();
+
             renderGrocery();
 
-            addButton.textContent = "✓ Added to grocery list";
-            addButton.disabled = true;
+            ingredientCheckboxes.forEach(checkbox => {
+
+                checkbox.checked = false;
+            });
+
+            updateIngredientSelection();
+
+            if (selectionMessage) {
+
+                const messages = [];
+
+                if (addedCount > 0) {
+
+                    messages.push(
+
+                        `✓ ${addedCount} ${addedCount === 1
+                            ? "ingredient added"
+                            : "ingredients added"
+                        } to your grocery list.`
+
+                    );
+                }
+
+                if (duplicateCount > 0) {
+
+                    messages.push(
+
+                        `${duplicateCount} ${duplicateCount === 1
+                            ? "ingredient was"
+                            : "ingredients were"
+                        } already on your list.`
+
+                    );
+                }
+
+                selectionMessage.textContent =
+                    messages.join(" ");
+            }
         });
+
+        updateIngredientSelection();
 
     } catch (error) {
         content.textContent =
@@ -1082,7 +1404,8 @@ function renderGrocery() {
         });
 
         const text = document.createElement("span");
-        text.textContent = item.name;
+
+        text.textContent = item.display || item.name;
 
         label.append(checkbox, text);
 

@@ -956,10 +956,11 @@ main {
         accent-color: var(--forest);
     }
 
-        .recipe-ingredient-list input:checked + span {
-            text-decoration: line-through;
-            color: var(--muted);
-        }
+    .recipe-ingredient-list:not(.selectable-ingredient-list)
+    input:checked + span {
+        text-decoration: line-through;
+        color: var(--muted);
+    }
 
 .recipe-equipment-list {
     display: flex;
@@ -2456,5 +2457,221 @@ body:has(#ai-assistant-dialog[open]) {
         width: 100%;
         min-width: 0;
         max-width: 320px;
+    }
+}
+
+/* ==========================================
+   SELECTIVE INGREDIENT GROCERY LIST
+   ========================================== */
+
+.ingredient-selection-description {
+    margin: 8px 0 18px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ingredient-selection-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    background: var(--cream, #f7f5ef);
+    border-radius: 10px;
+}
+
+.ingredient-select-all {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--forest);
+    cursor: pointer;
+}
+
+.ingredient-clear-button {
+    padding: 5px 8px;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+    .ingredient-clear-button:hover {
+        color: var(--forest);
+        text-decoration: underline;
+    }
+
+.recipe-ingredient-list.selectable-ingredient-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.recipe-ingredient-list .selectable-ingredient {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+    .recipe-ingredient-list .selectable-ingredient.is-selected {
+        background: var(--sage);
+        border-color: #cbdac8;
+    }
+
+    .recipe-ingredient-list .selectable-ingredient:hover {
+        border-color: #9eb5a0;
+    }
+
+    .recipe-ingredient-list .selectable-ingredient label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 14px 16px;
+        box-sizing: border-box;
+        cursor: pointer;
+    }
+
+.selectable-ingredient label span {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.selectable-ingredient input:checked + span {
+    text-decoration: none;
+    color: var(--text);
+    opacity: 1;
+}
+
+.recipe-ingredient-list .selectable-ingredient
+input[type="checkbox"],
+.ingredient-select-all input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--forest);
+    cursor: pointer;
+}
+
+.ingredient-selection-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.ingredient-selection-count {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.button.ingredient-add-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 14px 20px;
+    border: 1px solid var(--forest);
+    border-radius: 12px;
+    background: var(--forest);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .button.ingredient-add-button:hover:not(:disabled) {
+        background: var(--deep);
+        transform: translateY(-1px);
+        box-shadow: 0 5px 15px rgba(35, 76, 59, 0.15);
+    }
+
+    .button.ingredient-add-button:disabled {
+        background: #a5b3a8;
+        border-color: #a5b3a8;
+        color: #ffffff;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+
+.ingredient-selection-message {
+    margin: 0;
+    padding: 12px 14px;
+    background: var(--sage);
+    border-radius: 10px;
+    color: var(--forest);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+    .ingredient-selection-message:empty {
+        display: none;
+    }
+
+.ingredient-add-button:focus-visible,
+.ingredient-clear-button:focus-visible,
+.ingredient-checkbox:focus-visible,
+.ingredient-select-all input:focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+
+    .ingredient-selection-toolbar {
+        padding: 10px 12px;
+    }
+
+    .recipe-ingredient-list .selectable-ingredient label {
+        padding: 12px;
+    }
+
+    .selectable-ingredient label span {
+        font-size: 13px;
+    }
+
+    .button.ingredient-add-button {
+        padding: 13px 15px;
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .selectable-ingredient,
+    .ingredient-add-button,
+    .ingredient-clear-button {
+        transition: none;
+    }
+
+    .button.ingredient-add-button:hover:not(:disabled) {
+        transform: none;
     }
 }

@@ -2675,3 +2675,128 @@ input[type="checkbox"],
         transform: none;
     }
 }
+
+/* ==========================================
+   COLLAPSIBLE RECIPE CUSTOMIZATION
+   ========================================== */
+
+.recipe-customization {
+    margin: 0 0 24px;
+    border: 1px solid #d2dfd1;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+    .recipe-customization > .customization-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 18px;
+        background: var(--deep);
+        color: #ffffff;
+        list-style: none;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+.customization-header::-webkit-details-marker {
+    display: none;
+}
+
+.customization-header::marker {
+    content: "";
+}
+
+.recipe-customization > .customization-header:hover {
+    background: var(--forest);
+}
+
+.recipe-customization .customization-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: #d9efa9;
+    color: var(--deep);
+    border-radius: 11px;
+    font-size: 22px;
+}
+
+.customization-header-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.recipe-customization .customization-header h3 {
+    margin: 0 0 4px;
+    padding: 0;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.recipe-customization .customization-header p {
+    margin: 0;
+    padding: 0;
+    color: var(--sage);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.customization-chevron {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 24px;
+    line-height: 1;
+    transition: transform 0.25s ease;
+}
+
+.recipe-customization[open] .customization-chevron {
+    transform: rotate(180deg);
+}
+
+.recipe-customization[open] > .customization-header {
+    border-bottom: 1px solid #d2dfd1;
+}
+
+.recipe-customization .customization-body {
+    padding: 20px;
+    background: var(--cream, #f7f5ef);
+}
+
+.recipe-customization .customization-description {
+    margin: 8px 0 16px;
+    padding: 0;
+}
+
+.customization-header:focus-visible {
+    outline: 2px solid #d9efa9;
+    outline-offset: -4px;
+}
+
+@media (max-width: 480px) {
+
+    .recipe-customization > .customization-header {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .recipe-customization .customization-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .recipe-customization .customization-header h3 {
+        font-size: 14px;
+    }
+
+    .recipe-customization .customization-header p {
+        font-size: 11px;
+    }
+
+    .recipe-customization .customization-body {
+        padding: 14px;
+    }
+}

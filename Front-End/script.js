@@ -376,25 +376,33 @@ async function showRecipe(id) {
                     </div>
 
                     <!-- AI RECIPE CUSTOMIZATION -->
-<section class="recipe-customization">
+<details class="recipe-customization">
 
-    <!-- Mate Header -->
-    <div class="customization-header">
+    <!-- Collapsible Mate Header -->
+
+    <summary class="customization-header">
 
         <span class="customization-icon"
               aria-hidden="true">
             ✧
         </span>
 
-        <div>
+        <div class="customization-header-text">
+
             <h3>Customize with Mate</h3>
 
             <p>
-                Make this recipe work for you.
+                Adapt this recipe to your dietary needs.
             </p>
+
         </div>
 
-    </div>
+        <span class="customization-chevron"
+              aria-hidden="true">
+            ⌄
+        </span>
+
+    </summary>
 
     <!-- Customization Form -->
     <form id="recipe-customization-form"
@@ -564,7 +572,7 @@ async function showRecipe(id) {
          hidden>
     </div>
 
-</section>
+</details>
 
 <!-- Original Recipe Label -->
 <p class="original-recipe-heading">

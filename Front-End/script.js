@@ -417,7 +417,7 @@ async function showRecipe(id) {
         </strong>
 
         <small>
-            Adapt this recipe to your dietary, time, and skill level needs.
+            Personalize this recipe to suit your needs.
         </small>
 
     </span>

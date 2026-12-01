@@ -1824,45 +1824,6 @@ body:has(#ai-assistant-dialog[open]) {
     overflow: hidden;
 }
 
-/* Dark green Mate header */
-.customization-header {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 20px;
-    background: var(--deep);
-    color: var(--white);
-}
-
-/* Mate sparkle icon */
-.customization-icon {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
-    border-radius: 13px;
-    background: #d7eead;
-    color: var(--forest);
-    font-size: 23px;
-}
-
-/* Header title */
-.customization-header h3 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 19px;
-    font-weight: 800;
-    color: #ffffff;
-}
-
-/* Header subtitle */
-.customization-header p {
-    margin: 4px 0 0;
-    font-size: 12px;
-    color: #c4d9ca;
-}
-
 /* Main customization form */
 .customization-body {
     display: flex;
@@ -2464,11 +2425,14 @@ body:has(#ai-assistant-dialog[open]) {
    SELECTIVE INGREDIENT GROCERY LIST
    ========================================== */
 
-.ingredient-selection-description {
-    margin: 8px 0 18px;
+.recipe-detail-content .ingredient-selection-description {
+    margin: 8px 0 16px;
+    padding: 0;
     color: var(--muted);
     font-size: 13px;
     line-height: 1.6;
+    text-align: left;
+    text-indent: 0;
 }
 
 .ingredient-selection-toolbar {
@@ -2680,123 +2644,198 @@ input[type="checkbox"],
    COLLAPSIBLE RECIPE CUSTOMIZATION
    ========================================== */
 
+/* Main customization container */
+
 .recipe-customization {
     margin: 0 0 24px;
     border: 1px solid #d2dfd1;
-    border-radius: 14px;
+    border-radius: 16px;
+    background: var(--cream, #f7f5ef);
     overflow: hidden;
 }
 
     .recipe-customization > .customization-header {
         display: flex;
         align-items: center;
-        gap: 14px;
-        padding: 16px 18px;
+        justify-content: flex-start;
+        gap: 16px;
+        width: 100%;
+        min-height: 78px;
+        margin: 0;
+        padding: 17px 20px;
+        box-sizing: border-box;
         background: var(--deep);
         color: #ffffff;
+        font-family: inherit;
+        text-align: left;
         list-style: none;
         cursor: pointer;
         transition: background 0.2s ease;
     }
 
-.customization-header::-webkit-details-marker {
-    display: none;
-}
+        .recipe-customization > .customization-header
+        ::-webkit-details-marker {
+            display: none;
+        }
 
-.customization-header::marker {
-    content: "";
-}
+        .recipe-customization > .customization-header::marker {
+            content: "";
+        }
 
-.recipe-customization > .customization-header:hover {
-    background: var(--forest);
-}
+        .recipe-customization > .customization-header:hover {
+            background: var(--forest);
+        }
 
-.recipe-customization .customization-icon {
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-    background: #d9efa9;
-    color: var(--deep);
-    border-radius: 11px;
-    font-size: 22px;
-}
+    .recipe-customization .customization-icon {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        margin: 0;
+        padding: 0;
+        flex: 0 0 42px;
+        background: #d7eead;
+        color: var(--deep);
+        border-radius: 12px;
+    }
 
-.customization-header-text {
-    flex: 1;
-    min-width: 0;
-}
+        .recipe-customization .customization-icon svg {
+            display: block;
+            width: 23px;
+            height: 23px;
+            margin: 0;
+            padding: 0;
+            flex-shrink: 0;
+        }
 
-.recipe-customization .customization-header h3 {
-    margin: 0 0 4px;
-    padding: 0;
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.4;
-}
+    .recipe-customization .customization-header-text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        flex: 1;
+        min-width: 0;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+        text-align: left;
+    }
 
-.recipe-customization .customization-header p {
-    margin: 0;
-    padding: 0;
-    color: var(--sage);
-    font-size: 12px;
-    line-height: 1.5;
-}
+        .recipe-customization .customization-header-text strong {
+            display: block;
+            margin: 0;
+            padding: 0;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.3;
+            text-align: left;
+            letter-spacing: normal;
+            text-indent: 0;
+        }
 
-.customization-chevron {
-    display: inline-block;
-    color: #ffffff;
-    font-size: 24px;
-    line-height: 1;
-    transition: transform 0.25s ease;
-}
+        .recipe-customization .customization-header-text small {
+            display: block;
+            margin: 0;
+            padding: 0;
+            color: #e7eee3;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 1.4;
+            text-align: left;
+            letter-spacing: normal;
+            text-indent: 0;
+        }
 
-.recipe-customization[open] .customization-chevron {
-    transform: rotate(180deg);
-}
+    .recipe-customization .customization-chevron {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        flex: 0 0 22px;
+        margin: 0 0 0 auto;
+        padding: 0;
+        color: #ffffff;
+        transition: transform 0.25s ease;
+    }
 
-.recipe-customization[open] > .customization-header {
-    border-bottom: 1px solid #d2dfd1;
-}
+        .recipe-customization .customization-chevron svg {
+            display: block;
+            width: 18px;
+            height: 18px;
+        }
 
-.recipe-customization .customization-body {
-    padding: 20px;
-    background: var(--cream, #f7f5ef);
-}
+    .recipe-customization[open] .customization-chevron {
+        transform: rotate(180deg);
+    }
 
-.recipe-customization .customization-description {
-    margin: 8px 0 16px;
-    padding: 0;
-}
+    .recipe-customization[open] > .customization-header {
+        border-bottom: 1px solid #d2dfd1;
+    }
 
-.customization-header:focus-visible {
-    outline: 2px solid #d9efa9;
-    outline-offset: -4px;
-}
+    .recipe-customization .customization-body {
+        padding: 20px;
+        background: var(--cream, #f7f5ef);
+    }
+
+    .recipe-customization .customization-description {
+        margin: 6px 0 14px;
+        padding: 0;
+        font-size: 12px;
+        line-height: 1.5;
+        text-align: left;
+        text-indent: 0;
+    }
+
+    .recipe-customization > .customization-header:focus-visible {
+        outline: 2px solid #d7eead;
+        outline-offset: -4px;
+    }
 
 @media (max-width: 480px) {
 
     .recipe-customization > .customization-header {
-        padding: 12px;
-        gap: 10px;
+        min-height: 70px;
+        padding: 12px 14px;
+        gap: 12px;
     }
 
     .recipe-customization .customization-icon {
-        width: 36px;
-        height: 36px;
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
     }
 
-    .recipe-customization .customization-header h3 {
+        .recipe-customization .customization-icon svg {
+            width: 21px;
+            height: 21px;
+        }
+
+    .recipe-customization .customization-header-text strong {
         font-size: 14px;
     }
 
-    .recipe-customization .customization-header p {
+    .recipe-customization .customization-header-text small {
         font-size: 11px;
+    }
+
+    .recipe-customization .customization-chevron {
+        width: 18px;
+        flex-basis: 18px;
     }
 
     .recipe-customization .customization-body {
         padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .recipe-customization > .customization-header,
+    .recipe-customization .customization-chevron {
+        transition: none;
     }
 }

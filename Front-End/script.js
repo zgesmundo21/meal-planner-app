@@ -382,27 +382,68 @@ async function showRecipe(id) {
 
     <summary class="customization-header">
 
-        <span class="customization-icon"
-              aria-hidden="true">
-            ✧
-        </span>
+    <!-- Mate logo: same SVG as the homepage -->
 
-        <div class="customization-header-text">
+    <span class="customization-icon"
+          aria-hidden="true">
 
-            <h3>Customize with Mate</h3>
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="23"
+             height="23"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
 
-            <p>
-                Adapt this recipe to your dietary needs.
-            </p>
+            <path d="M9 3 11 9 17 11 11 13 9 19 7 13 1 11 7 9 9 3Z" />
 
-        </div>
+            <path d="M19 3v6M16 6h6" />
 
-        <span class="customization-chevron"
-              aria-hidden="true">
-            ⌄
-        </span>
+            <path d="M19 14v6M16 17h6" />
 
-    </summary>
+        </svg>
+
+    </span>
+
+    <!-- Mate heading and subtitle -->
+
+    <span class="customization-header-text">
+
+        <strong>
+            Customize with Mate
+        </strong>
+
+        <small>
+            Adapt this recipe to your dietary, time, and skill level needs.
+        </small>
+
+    </span>
+
+    <!-- Expand and collapse arrow -->
+
+    <span class="customization-chevron"
+          aria-hidden="true">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="18"
+             height="18"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="m6 9 6 6 6-6" />
+
+        </svg>
+
+    </span>
+
+</summary>
 
     <!-- Customization Form -->
     <form id="recipe-customization-form"

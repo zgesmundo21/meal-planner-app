@@ -83,10 +83,43 @@ int main()
         }
     );
 
+
     server.set_pre_routing_handler(
         [](const httplib::Request& req,
             httplib::Response& res)
-        {            
+        {
+            // ==========================================
+            // FRONTEND CACHE CONTROL
+            // ==========================================
+
+            const std::string& path = req.path;
+
+            if (path == "/" ||
+                path == "/Index.html" ||
+                path == "/index.html" ||
+                path == "/style.css" ||
+                path == "/script.js")
+            {
+                res.set_header(
+                    "Cache-Control",
+                    "no-cache, no-store, must-revalidate"
+                );
+
+                res.set_header(
+                    "Pragma",
+                    "no-cache"
+                );
+
+                res.set_header(
+                    "Expires",
+                    "0"
+                );
+            }
+
+            // ==========================================
+            // CROSS-ORIGIN RESOURCE SHARING (CORS)
+            // ==========================================
+
             const std::string origin =
                 req.get_header_value("Origin");
 
@@ -96,6 +129,7 @@ int main()
                 res.set_header(
                     "Access-Control-Allow-Origin", origin
                 );
+
                 res.set_header(
                     "Vary", "Origin"
                 );
@@ -114,12 +148,14 @@ int main()
             if (req.method == "OPTIONS")
             {
                 res.status = 204;
+
                 return httplib::Server::HandlerResponse::Handled;
             }
 
             return httplib::Server::HandlerResponse::Unhandled;
         }
     );
+
 
     server.Get("/api/health",
         [](const httplib::Request& req,
